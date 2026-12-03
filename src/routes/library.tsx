@@ -59,7 +59,6 @@ function Library() {
           <ComingSoon
             title={["\n", "\n"]}
             sub={["\n", "\n"]}
-            items={[["\n", "\n"], ["\n", "\n"], ["\n", "\n"]]}
           />
         </div>
       </div>

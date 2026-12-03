@@ -6,11 +6,9 @@ import { useLang } from "@/lib/i18n";
 export function ComingSoon({
   title,
   sub,
-  items,
 }: {
   title: [string, string];
   sub: [string, string];
-  items: [string, string][];
 }) {
   const { t } = useLang();
   const [email, setEmail] = useState("");
@@ -24,11 +22,6 @@ export function ComingSoon({
         <h2 className="text-xl font-bold">{t(title[0], title[1])}</h2>
       </div>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t(sub[0], sub[1])}</p>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {items.map(([en, bn]) => (
-          <li key={en} className="rounded-full border bg-card px-3 py-1 text-xs font-medium">{t(en, bn)}</li>
-        ))}
-      </ul>
       <form
         className="mt-5 flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
