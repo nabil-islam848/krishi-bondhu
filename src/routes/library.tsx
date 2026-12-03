@@ -58,8 +58,8 @@ function Library() {
         <div className="mt-6">
           <ComingSoon
             title={["Photo-match disease search", "ছবি দিয়ে রোগ খোঁজা"]}
-            sub={["Upload a leaf photo and the library will show the closest matching diseases — each with the same source note and expert-review status.", "পাতার ছবি তুললে তথ্যভান্ডারে সবচেয়ে কাছের রোগগুলো দেখাবে — প্রতিটির সঙ্গে একই উৎস ও বিশেষজ্ঞ যাচাই স্ট্যাটাস।"]}
-            items={[["Bangla voice search", "বাংলা ভয়েস সার্চ"], ["Offline field mode", "অফলাইন ফিল্ড মোড"], ["District expert hotline", "জেলা বিশেষজ্ঞ হটলাইন"]]}
+            sub={["\n", "\n"]}
+            items={[["\n", "\n"], ["\n", "\n"], ["\n", "\n"]]}
           />
         </div>
       </div>
