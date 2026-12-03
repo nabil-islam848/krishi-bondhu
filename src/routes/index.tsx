@@ -60,7 +60,7 @@ function Index() {
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-6 px-4 py-16 md:grid-cols-3">
-        {[[ShieldCheck, "Expert-verified advice", "বিশেষজ্ঞ যাচাইকৃত পরামর্শ"], [Languages, "Bangla & English", "বাংলা ও ইংরেজি"], [Smartphone, "Works on any phone", "যেকোনো ফোনে চলে"]].map(([I, en, bn]) => {
+        {[[ShieldCheck, "Expert-verified advice", "বিশেষজ্ঞ যাচাইকৃত পরামর্শ"], [Languages, "Bangla & English", "বাংলা ও ইংরেজি"], [Smartphone, "Works on any device", "যেকোনো ফোনে চলে"]].map(([I, en, bn]) => {
           const Icon = I as typeof ShieldCheck;
           return <div key={en as string} className="flex items-center gap-4 rounded-2xl border p-5"><Icon className="h-8 w-8 shrink-0 text-primary" /><p className="text-lg font-semibold">{t(en as string, bn as string)}</p></div>;
         })}
