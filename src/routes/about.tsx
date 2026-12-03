@@ -10,7 +10,7 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   const { t } = useLang();
-  const team = [["Nabil Islam", "নাবিল ইসলাম", "Project Lead", "প্রকল্প প্রধান"], ["Farhana Akter", "ফারহানা আক্তার", "AI Researcher", "এআই গবেষক"], ["Sadia Rahman", "সাদিয়া রহমান", "UI Designer", "ডিজাইনার"]] as const;
+  const team = [["Md. Nabil Islam", "নাবিল ইসলাম", "Project Lead", "প্রকল্প প্রধান"], ["Ahona Akhonda Shoily", "ফারহানা আক্তার", "AI Researcher", "এআই গবেষক"], ["Tanjila Alam", "সাদিয়া রহমান", "UI Designer", "ডিজাইনার"]] as const;
   return (
     <>
       <PageHeader title={t("About Krishi Bondhu", "কৃষি বন্ধু সম্পর্কে")} sub={t("Fosholer shusthay, krishoker pashe — technology that stands beside every farmer.", "ফসলের সুস্থতায়, কৃষকের পাশে — প্রতিটি কৃষকের পাশে প্রযুক্তি।")} />
