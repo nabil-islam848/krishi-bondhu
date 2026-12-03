@@ -23,6 +23,7 @@ function About() {
           })}
         </div>
         <h2 className="mt-14 text-2xl font-bold">{t("Our team", "আমাদের দল")}</h2>
+        <p className="mt-2 text-xl font-semibold text-primary">AIUB_Hunters</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {team.map(([en, bn, ren, rbn]) => (
             <div key={en} className="rounded-2xl border bg-card p-6 text-center"><p className="font-bold">{t(en, bn)}</p><p className="text-sm text-muted-foreground">{t(ren, rbn)}</p></div>
