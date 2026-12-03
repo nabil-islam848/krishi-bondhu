@@ -3,6 +3,9 @@ import { useState } from "react";
 import { CloudSun, Droplets, Wind, Sprout, AlertTriangle, ScanLine, Camera } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
+import ricePhoto from "@/assets/crop-rice.jpg.asset.json";
+import potatoPhoto from "@/assets/crop-potato.jpg.asset.json";
+import tomatoPhoto from "@/assets/crop-tomato.jpg.asset.json";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => pageHead("Farmer Dashboard — Krishi Bondhu", "Your crops, field health and recent scans at a glance."),
@@ -10,9 +13,9 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const crops = [
-  { e: "🌾", en: "Boro Rice", bn: "বোরো ধান", area: "2.5", stage: ["Flowering", "ফুল আসা"] as [string, string], health: 72, day: 68 },
-  { e: "🥔", en: "Potato", bn: "আলু", area: "1.0", stage: ["Tuber growth", "কন্দ বৃদ্ধি"] as [string, string], health: 91, day: 54 },
-  { e: "🍅", en: "Tomato", bn: "টমেটো", area: "0.5", stage: ["Fruiting", "ফল ধরা"] as [string, string], health: 58, day: 80 },
+  { e: "🌾", en: "Boro Rice", bn: "বোরো ধান", area: "2.5", stage: ["Flowering", "ফুল আসা"] as [string, string], health: 72, day: 68, photo: ricePhoto },
+  { e: "🥔", en: "Potato", bn: "আলু", area: "1.0", stage: ["Tuber growth", "কন্দ বৃদ্ধি"] as [string, string], health: 91, day: 54, photo: potatoPhoto },
+  { e: "🍅", en: "Tomato", bn: "টমেটো", area: "0.5", stage: ["Fruiting", "ফল ধরা"] as [string, string], health: 58, day: 80, photo: tomatoPhoto },
 ];
 
 const trend = [
@@ -47,7 +50,9 @@ function Dashboard() {
             ))}
           </div>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div className="grid place-items-center rounded-2xl bg-accent py-8 text-7xl">{c.e}</div>
+            <div className="overflow-hidden rounded-2xl bg-accent">
+              <img src={c.photo.url} alt={t(c.en, c.bn)} className="h-56 w-full object-cover" />
+            </div>
             <dl className="grid grid-cols-2 gap-4">
               <div><dt className="text-sm text-muted-foreground">{t("Area", "জমি")}</dt><dd className="text-lg font-bold">{c.area} {t("acres", "একর")}</dd></div>
               <div><dt className="text-sm text-muted-foreground">{t("Stage", "পর্যায়")}</dt><dd className="text-lg font-bold">{t(c.stage[0], c.stage[1])}</dd></div>
