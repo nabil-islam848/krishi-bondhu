@@ -15,6 +15,12 @@ const crops = [
   { e: "🍅", en: "Tomato", bn: "টমেটো", area: "0.5", stage: ["Fruiting", "ফল ধরা"] as [string, string], health: 58, day: 80 },
 ];
 
+const trend = [
+  { key: "rice", color: "oklch(0.52 0.14 150)", data: [88, 85, 80, 78, 75, 72] },
+  { key: "potato", color: "oklch(0.7 0.15 75)", data: [80, 83, 86, 88, 90, 91] },
+  { key: "tomato", color: "oklch(0.6 0.2 25)", data: [82, 76, 70, 66, 61, 58] },
+];
+
 function Dashboard() {
   const { t } = useLang();
   const [sel, setSel] = useState(0);
@@ -66,7 +72,16 @@ function Dashboard() {
         <div className="rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">{t("Field health this week", "এ সপ্তাহের মাঠের স্বাস্থ্য")}</h2>
           <div className="mt-6 flex h-40 items-end gap-3">
-            {week.map((v, i) => <div key={i} className="flex flex-1 flex-col items-center gap-2"><div className="w-full rounded-t-lg bg-primary/80" style={{ height: `${v}%` }} /><span className="text-xs text-muted-foreground">{["S", "M", "T", "W", "T", "F", "S"][i]}</span></div>)}
+            {week.map((v, i) => <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2"><div className="w-full rounded-t-lg bg-primary/80" style={{ height: `${v}%` }} /><span className="text-xs text-muted-foreground">{["S", "M", "T", "W", "T", "F", "S"][i]}</span></div>)}
+          </div>
+          <h3 className="mt-8 font-bold">{t("Crop health trend (last 6 weeks)", "ফসলের স্বাস্থ্যের প্রবণতা (গত ৬ সপ্তাহ)")}</h3>
+          <svg viewBox="0 0 300 120" className="mt-3 w-full" role="img" aria-label={t("Crop health graph", "ফসলের স্বাস্থ্যের গ্রাফ")}>
+            {[0, 50, 100].map((g) => <line key={g} x1="20" x2="295" y1={110 - g} y2={110 - g} className="stroke-border" strokeDasharray="3 3" />)}
+            {[0, 50, 100].map((g) => <text key={g} x="0" y={114 - g} className="fill-muted-foreground" fontSize="9">{g}</text>)}
+            {trend.map((tr) => <polyline key={tr.key} fill="none" stroke={tr.color} strokeWidth="2.5" strokeLinejoin="round" points={tr.data.map((v, i) => `${20 + i * 55},${110 - v}`).join(" ")} />)}
+          </svg>
+          <div className="mt-2 flex flex-wrap gap-4 text-xs">
+            {trend.map((tr, i) => <span key={tr.key} className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: tr.color }} />{t(crops[i]!.en, crops[i]!.bn)} · {tr.data[tr.data.length - 1]}%</span>)}
           </div>
         </div>
         <div className="rounded-2xl border bg-card p-6">
