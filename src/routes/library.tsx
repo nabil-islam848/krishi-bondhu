@@ -4,6 +4,8 @@ import { Search, ChevronDown } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { diseases } from "@/lib/demo-data";
 import { pageHead, PageHeader } from "@/components/SiteLayout";
+import { ReviewBadge, SourceNote } from "@/components/Provenance";
+import { ComingSoon } from "@/components/ComingSoon";
 
 export const Route = createFileRoute("/library")({
   head: () => pageHead("Disease Library — Krishi Bondhu", "Common crop diseases in Bangladesh, symptoms and treatment."),
@@ -32,6 +34,7 @@ function Library() {
             })}
           </div>
         </div>
+        <p className="mt-3 text-xs text-muted-foreground">{t("Every treatment card shows where the advice came from and whether an agriculture expert has checked it.", "প্রতিটি চিকিৎসা কার্ডে বলা আছে পরামর্শের উৎস এবং কৃষি বিশেষজ্ঞ তা যাচাই করেছেন কি না।")}</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((d) => {
             const s = sev[d.severity]; const isOpen = open === d.id;
@@ -42,12 +45,23 @@ function Library() {
                 <p className="text-sm text-muted-foreground">{t(d.crop[0], d.crop[1])}</p>
                 <p className="mt-3 text-sm"><b>{t("Symptoms", "লক্ষণ")}:</b> {t(d.symptoms[0], d.symptoms[1])}</p>
                 {isOpen && <p className="mt-3 rounded-xl bg-secondary p-3 text-sm"><b>{t("Treatment", "চিকিৎসা")}:</b> {t(d.treatment[0], d.treatment[1])}</p>}
+                <div className="mt-4 border-t pt-3">
+                  <ReviewBadge status={d.review} />
+                  <SourceNote source={d.source} className="mt-2" />
+                </div>
                 <button onClick={() => setOpen(isOpen ? null : d.id)} className="mt-4 inline-flex items-center gap-1 self-start font-semibold text-primary">{isOpen ? t("Hide treatment", "চিকিৎসা লুকান") : t("View treatment", "চিকিৎসা দেখুন")}<ChevronDown className={`h-4 w-4 transition ${isOpen ? "rotate-180" : ""}`} /></button>
               </article>
             );
           })}
         </div>
         {list.length === 0 && <p className="py-16 text-center text-muted-foreground">{t("No diseases found.", "কোনো রোগ পাওয়া যায়নি।")}</p>}
+        <div className="mt-6">
+          <ComingSoon
+            title={["Photo-match disease search", "ছবি দিয়ে রোগ খোঁজা"]}
+            sub={["Upload a leaf photo and the library will show the closest matching diseases — each with the same source note and expert-review status.", "পাতার ছবি তুললে তথ্যভান্ডারে সবচেয়ে কাছের রোগগুলো দেখাবে — প্রতিটির সঙ্গে একই উৎস ও বিশেষজ্ঞ যাচাই স্ট্যাটাস।"]}
+            items={[["Bangla voice search", "বাংলা ভয়েস সার্চ"], ["Offline field mode", "অফলাইন ফিল্ড মোড"], ["District expert hotline", "জেলা বিশেষজ্ঞ হটলাইন"]]}
+          />
+        </div>
       </div>
     </>
   );

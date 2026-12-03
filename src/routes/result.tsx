@@ -4,21 +4,23 @@ import { CheckCircle2, AlertTriangle, Volume2, Share2, RotateCcw, Phone } from "
 import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
+import { ReviewBadge, SourceNote } from "@/components/Provenance";
+import { treatmentTabs, diagnosisSource, type TreatmentKey } from "@/lib/advice";
 
 export const Route = createFileRoute("/result")({
   head: () => pageHead("Detection Result — Krishi Bondhu", "Sample disease result with confidence and treatment."),
   component: Result,
 });
 
+const toBn = (s: string) => s.replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)] ?? d);
+
 function Result() {
   const { t } = useLang();
-  const [tab, setTab] = useState<"chem" | "org" | "prev">("chem");
-  const [done, setDone] = useState<number[]>([]);
-  const tabs = {
-    chem: [["Spray Tricyclazole 75WP at 0.6 g per litre of water.", "প্রতি লিটার পানিতে ০.৬ গ্রাম ট্রাইসাইক্লাজল ৭৫ডব্লিউপি স্প্রে করুন।"], ["Repeat after 7–10 days if spots remain.", "দাগ থাকলে ৭–১০ দিন পর আবার দিন।"], ["Spray in the afternoon, avoid rain.", "বিকেলে স্প্রে করুন, বৃষ্টি এড়িয়ে চলুন।"]],
-    org: [["Apply neem leaf extract (5%).", "নিমপাতার নির্যাস (৫%) প্রয়োগ করুন।"], ["Use ash on affected patches.", "আক্রান্ত অংশে ছাই ছিটান।"], ["Remove and burn infected leaves.", "আক্রান্ত পাতা তুলে পুড়িয়ে ফেলুন।"]],
-    prev: [["Avoid excess urea fertilizer.", "অতিরিক্ত ইউরিয়া সার দেবেন না।"], ["Keep standing water in the field.", "জমিতে পানি ধরে রাখুন।"], ["Grow resistant varieties (BRRI dhan 28, 88).", "প্রতিরোধী জাত (ব্রি ধান ২৮, ৮৮) চাষ করুন।"]],
-  } as const;
+  const [tab, setTab] = useState<TreatmentKey>("chem");
+  const [done, setDone] = useState<string[]>([]);
+  const active = treatmentTabs.find((x) => x.key === tab) ?? treatmentTabs[0]!;
+  const all = treatmentTabs.flatMap((x) => x.steps);
+  const reviewed = all.filter((s) => s.review === "verified").length;
   const others = [["Brown Spot", "বাদামি দাগ", 4], ["Sheath Blight", "খোল পোড়া", 2]] as const;
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -33,6 +35,10 @@ function Result() {
           <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-3 py-1 text-sm font-semibold text-destructive"><AlertTriangle className="h-4 w-4" />{t("Disease detected · High severity", "রোগ শনাক্ত · উচ্চ মাত্রা")}</span>
           <h1 className="mt-3 text-3xl font-extrabold">{t("Rice Blast", "ধানের ব্লাস্ট রোগ")}</h1>
           <p className="text-muted-foreground italic">Magnaporthe oryzae</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <ReviewBadge status="verified" />
+            <span className="text-xs text-muted-foreground">{t("Diagnosis from the demo model", "ডেমো মডেলের শনাক্তকরণ")}</span>
+          </div>
           <div className="mt-6">
             <div className="flex justify-between font-semibold"><span>{t("Confidence", "নির্ভরযোগ্যতা")}</span><span className="text-primary">94%</span></div>
             <div className="mt-2 h-4 rounded-full bg-muted"><div className="h-4 w-[94%] rounded-full bg-primary" /></div>
@@ -40,7 +46,8 @@ function Result() {
               {others.map(([en, bn, v]) => <div key={en} className="grid grid-cols-[8rem_1fr_2.5rem] items-center gap-3"><span className="text-muted-foreground">{t(en, bn)}</span><div className="h-2 rounded-full bg-muted"><div className="h-2 rounded-full bg-warning" style={{ width: `${v * 5}%` }} /></div><span>{v}%</span></div>)}
             </div>
           </div>
-          <p className="mt-6 rounded-xl bg-secondary p-4 text-sm">{t("Symptoms: diamond-shaped grey spots with brown borders on leaves; neck may turn black.", "লক্ষণ: পাতায় বাদামি কিনারাসহ ধূসর মাকু আকৃতির দাগ; শীষের গোড়া কালো হতে পারে।")}</p>
+          <p className="mt-6 rounded-xl bg-secondary p-4 text-sm">{t("Symptoms: diamond-shaped grey spots with brown borders on leaves; neck may turn black.", "লক্ষণ: পাতায় বাদামি কিনারাসহ ধূসর মাকু আকৃতির দাগ; শীষের গলা কালো হতে পারে।")}</p>
+          <SourceNote source={diagnosisSource} className="mt-3" />
           <div className="mt-5 flex flex-wrap gap-2">
             <button onClick={() => toast(t("Playing audio advice (demo)", "অডিও পরামর্শ চলছে (ডেমো)"))} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-medium hover:bg-accent"><Volume2 className="h-4 w-4" />{t("Listen", "শুনুন")}</button>
             <button onClick={() => toast.success(t("Report shared (demo)", "রিপোর্ট শেয়ার হয়েছে (ডেমো)"))} className="inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-medium hover:bg-accent"><Share2 className="h-4 w-4" />{t("Share", "শেয়ার")}</button>
@@ -50,17 +57,27 @@ function Result() {
       </div>
       <div className="mt-6 rounded-2xl border bg-card p-6">
         <h2 className="text-2xl font-bold">{t("Treatment suggestions", "চিকিৎসা পরামর্শ")}</h2>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <ReviewBadge status={reviewed === all.length ? "verified" : "pending"} />
+          <span className="text-sm text-muted-foreground">{t(`${reviewed} of ${all.length} steps checked by an agriculture expert`, `${toBn(String(all.length))}টির ${toBn(String(reviewed))}টি কৃষি বিশেষজ্ঞ যাচাই করেছেন`)}</span>
+        </div>
         <div className="mt-4 flex flex-wrap gap-2" role="tablist">
-          {([["chem", "Chemical", "রাসায়নিক"], ["org", "Organic", "জৈব"], ["prev", "Prevention", "প্রতিরোধ"]] as const).map(([k, en, bn]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-xl px-4 py-2 font-semibold ${tab === k ? "bg-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>{t(en, bn)}</button>
+          {treatmentTabs.map((x) => (
+            <button key={x.key} role="tab" aria-selected={tab === x.key} onClick={() => setTab(x.key)} className={`rounded-xl px-4 py-2 font-semibold ${tab === x.key ? "bg-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>{t(x.en, x.bn)}</button>
           ))}
         </div>
         <ul className="mt-5 space-y-3">
-          {tabs[tab].map(([en, bn], i) => {
-            const key = tab.length * 10 + i; const on = done.includes(key);
+          {active.steps.map((s, i) => {
+            const key = `${active.key}-${i}`; const on = done.includes(key);
             return (
-              <li key={en}><button onClick={() => setDone(on ? done.filter((d) => d !== key) : [...done, key])} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left ${on ? "border-primary bg-accent" : ""}`}>
-                <CheckCircle2 className={`mt-0.5 h-5 w-5 shrink-0 ${on ? "text-primary" : "text-muted-foreground"}`} /><span className={on ? "line-through opacity-70" : ""}>{t(en, bn)}</span></button></li>
+              <li key={key}>
+                <button onClick={() => setDone(on ? done.filter((d) => d !== key) : [...done, key])} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left ${on ? "border-primary bg-accent" : ""}`}>
+                  <CheckCircle2 className={`mt-0.5 h-5 w-5 shrink-0 ${on ? "text-primary" : "text-muted-foreground"}`} /><span className={on ? "line-through opacity-70" : ""}>{t(s.en, s.bn)}</span></button>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 pl-4">
+                  <ReviewBadge status={s.review} />
+                  <SourceNote source={s.source} />
+                </div>
+              </li>
             );
           })}
         </ul>
