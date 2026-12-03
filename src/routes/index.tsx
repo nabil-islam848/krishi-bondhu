@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Camera, Cpu, Pill, Sprout, ShieldCheck, Languages, Smartphone } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
+import riceBlastPhoto from "@/assets/rice-blast-leaf.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Krishi Bondhu — Fosholer shusthay, krishoker pashe", "AI-powered crop disease detection for Bangladeshi farmers."),
@@ -30,7 +31,13 @@ function Index() {
             </div>
           </div>
           <div className="rounded-3xl bg-background p-6 text-foreground shadow-soft">
-            <div className="grid h-48 place-items-center rounded-2xl bg-accent text-7xl">🌾</div>
+            <div className="h-48 overflow-hidden rounded-2xl bg-accent">
+              <img
+                src={riceBlastPhoto.url}
+                alt={t("Rice blast disease on a rice leaf", "ধানের পাতায় ব্লাস্ট রোগ")}
+                className="h-full w-full object-cover"
+              />
+            </div>
             <div className="mt-5 flex items-center justify-between">
               <div><p className="text-sm text-muted-foreground">{t("Detected", "শনাক্ত")}</p><p className="text-xl font-bold">{t("Rice Blast", "ধানের ব্লাস্ট")}</p></div>
               <span className="rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">94%</span>
