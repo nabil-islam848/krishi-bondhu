@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, ChevronDown } from "lucide-react";
+import { Search, ChevronDown, Hourglass } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { diseases } from "@/lib/demo-data";
 import { pageHead, PageHeader } from "@/components/SiteLayout";
@@ -32,6 +32,10 @@ function Library() {
               const d = diseases.find((x) => x.crop[0] === c);
               return <button key={c} onClick={() => setCrop(c)} className={`rounded-xl border px-4 py-2 font-medium ${crop === c ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-accent"}`}>{c === "All" ? t("All", "সব") : t(c, d?.crop[1] ?? c)}</button>;
             })}
+            <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-dashed border-primary/40 bg-secondary px-4 py-2 text-xs font-semibold text-primary">
+              <Hourglass className="h-3.5 w-3.5" />
+              {t("Coming soon: more crops", "শীঘ্রই আসছে: আরও ফসল")}
+            </span>
           </div>
         </div>
         <p className="mt-3 text-xs text-muted-foreground">{t("Every treatment card shows where the advice came from and whether an agriculture expert has checked it.", "প্রতিটি চিকিৎসা কার্ডে বলা আছে পরামর্শের উৎস এবং কৃষি বিশেষজ্ঞ তা যাচাই করেছেন কি না।")}</p>
