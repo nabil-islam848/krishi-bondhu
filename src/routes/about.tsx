@@ -25,7 +25,7 @@ function About() {
         <h2 className="mt-14 text-2xl font-bold">{t("Our team", "আমাদের দল")}</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {team.map(([en, bn, ren, rbn]) => (
-            <div key={en} className="rounded-2xl border bg-card p-6 text-center"><div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-hero text-2xl font-bold text-primary-foreground">{en.split(" ").map((w) => w[0]).join("")}</div><p className="mt-3 font-bold">{t(en, bn)}</p><p className="text-sm text-muted-foreground">{t(ren, rbn)}</p></div>
+            <div key={en} className="rounded-2xl border bg-card p-6 text-center"><p className="font-bold">{t(en, bn)}</p><p className="text-sm text-muted-foreground">{t(ren, rbn)}</p></div>
           ))}
         </div>
       </div>
