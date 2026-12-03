@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Leaf, Menu, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
+import { photos } from "@/lib/crop-photos";
 
 const links = [
   { to: "/", en: "Home", bn: "হোম" },
@@ -61,6 +62,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <p className="font-semibold text-foreground">{t("Krishi Bondhu", "কৃষি বন্ধু")} — <span className="font-normal italic">{t("Fosholer shusthay, krishoker pashe.", "ফসলের সুস্থতায়, কৃষকের পাশে।")}</span></p>
           <p>{t("Demo prototype · Sample data only", "ডেমো প্রোটোটাইপ · নমুনা তথ্য")}</p>
         </div>
+        <details className="mx-auto max-w-7xl px-4 pb-6 text-xs text-muted-foreground">
+          <summary className="cursor-pointer font-medium">{t("Photo credits", "ছবির উৎস ও কৃতজ্ঞতা")}</summary>
+          <ul className="mt-3 space-y-2">
+            {Object.entries(photos).map(([key, photo]) => <li key={key}><a href={photo.source} target="_blank" rel="noreferrer" className="underline">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline">{photo.license}</a> · Wikimedia Commons</li>)}
+          </ul>
+        </details>
       </footer>
     </div>
   );

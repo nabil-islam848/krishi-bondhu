@@ -6,6 +6,7 @@ import { diseases } from "@/lib/demo-data";
 import { pageHead, PageHeader } from "@/components/SiteLayout";
 import { ReviewBadge, SourceNote } from "@/components/Provenance";
 import { ComingSoon } from "@/components/ComingSoon";
+import { cropPhotos, photos } from "@/lib/crop-photos";
 
 export const Route = createFileRoute("/library")({
   head: () => pageHead("Disease Library — Krishi Bondhu", "Common crop diseases in Bangladesh, symptoms and treatment."),
@@ -44,7 +45,7 @@ function Library() {
             const s = sev[d.severity]; const isOpen = open === d.id;
             return (
               <article key={d.id} className="flex flex-col rounded-2xl border bg-card p-5 shadow-soft">
-                <div className="flex items-start justify-between gap-3"><span className="grid h-14 w-14 place-items-center rounded-xl bg-accent text-3xl">{d.emoji}</span><span className={`rounded-full px-3 py-1 text-xs font-bold ${s[2]}`}>{t(s[0], s[1])}</span></div>
+                <div className="flex items-start justify-between gap-3"><img src={(d.id === "rice-blast" ? photos.blast : cropPhotos[d.crop[0]] ?? photos.rice).url} alt={d.id === "rice-blast" ? t("Rice blast leaf", "ব্লাস্ট আক্রান্ত ধানের পাতা") : t(d.crop[0], d.crop[1])} className="h-14 w-14 shrink-0 rounded-xl object-cover" /><span className={`rounded-full px-3 py-1 text-xs font-bold ${s[2]}`}>{t(s[0], s[1])}</span></div>
                 <h2 className="mt-4 text-lg font-bold">{t(d.name[0], d.name[1])}</h2>
                 <p className="text-sm text-muted-foreground">{t(d.crop[0], d.crop[1])}</p>
                 <p className="mt-3 text-sm"><b>{t("Symptoms", "লক্ষণ")}:</b> {t(d.symptoms[0], d.symptoms[1])}</p>

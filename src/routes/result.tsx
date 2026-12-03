@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
 import { ReviewBadge, SourceNote } from "@/components/Provenance";
 import { treatmentTabs, diagnosisSource, type TreatmentKey } from "@/lib/advice";
+import { photos } from "@/lib/crop-photos";
 
 export const Route = createFileRoute("/result")({
   head: () => pageHead("Detection Result — Krishi Bondhu", "Sample disease result with confidence and treatment."),
@@ -27,7 +28,7 @@ function Result() {
       <Link to="/detect" className="inline-flex items-center gap-2 text-sm font-medium text-primary"><RotateCcw className="h-4 w-4" />{t("Scan another", "আরেকটি পরীক্ষা")}</Link>
       <div className="mt-4 grid gap-6 lg:grid-cols-5">
         <div className="rounded-2xl border bg-card p-6 lg:col-span-2">
-          <div className="grid h-56 place-items-center rounded-2xl bg-accent text-8xl">🌾</div>
+          <img src={photos.blast.url} alt={t("Rice leaf with blast lesions", "ব্লাস্ট আক্রান্ত ধানের পাতা")} className="h-56 w-full rounded-2xl object-cover" />
           <p className="mt-4 text-sm text-muted-foreground">{t("Crop", "ফসল")}: <b className="text-foreground">{t("Rice (Boro)", "ধান (বোরো)")}</b></p>
           <p className="text-sm text-muted-foreground">{t("Scanned", "পরীক্ষার সময়")}: <b className="text-foreground">{t("Today, 10:24 AM", "আজ, সকাল ১০:২৪")}</b></p>
         </div>

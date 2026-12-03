@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Camera, Cpu, Pill, Sprout, ShieldCheck, Languages, Smartphone } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
-import riceBlastPhoto from "@/assets/rice-blast-leaf.jpg.asset.json";
+import { photos } from "@/lib/crop-photos";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("Krishi Bondhu — Fosholer shusthay, krishoker pashe", "AI-powered crop disease detection for Bangladeshi farmers."),
@@ -33,7 +33,7 @@ function Index() {
           <div className="rounded-3xl bg-background p-6 text-foreground shadow-soft">
             <div className="h-48 overflow-hidden rounded-2xl bg-accent">
               <img
-                src={riceBlastPhoto.url}
+                src={photos.blast.url}
                 alt={t("Rice blast disease on a rice leaf", "ধানের পাতায় ব্লাস্ট রোগ")}
                 className="h-full w-full object-cover"
               />

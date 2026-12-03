@@ -3,13 +3,15 @@ import { useRef, useState } from "react";
 import { UploadCloud, Camera, Loader2, X, Lightbulb } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead, PageHeader } from "@/components/SiteLayout";
+import { cropPhotos, photos } from "@/lib/crop-photos";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/detect")({
   head: () => pageHead("Detect Disease — Krishi Bondhu", "Upload a leaf photo to identify crop disease (demo)."),
   component: Detect,
 });
 
-const cropOpts = [["🌾", "Rice", "ধান"], ["🥔", "Potato", "আলু"], ["🌿", "Wheat", "গম"], ["🍅", "Tomato", "টমেটো"], ["🌱", "Jute", "পাট"]] as const;
+const cropOpts = [["Rice", "ধান"], ["Potato", "আলু"], ["Wheat", "গম"], ["Tomato", "টমেটো"], ["Jute", "পাট"]] as const;
 
 function Detect() {
   const { t } = useLang();
@@ -37,8 +39,8 @@ function Detect() {
         <div className="rounded-2xl border bg-card p-6 lg:col-span-2">
           <h2 className="font-bold">1. {t("Select your crop", "ফসল নির্বাচন করুন")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {cropOpts.map(([e, en, bn]) => (
-              <button key={en} onClick={() => setCrop(en)} aria-pressed={crop === en} className={`rounded-xl border px-4 py-2 font-medium ${crop === en ? "border-primary bg-primary text-primary-foreground" : "hover:bg-accent"}`}>{e} {t(en, bn)}</button>
+            {cropOpts.map(([en, bn]) => (
+              <Button key={en} variant={crop === en ? "default" : "outline"} onClick={() => setCrop(en)} aria-pressed={crop === en} className="h-auto gap-2 px-3 py-2"><img src={(cropPhotos[en] ?? photos.rice).url} alt="" className="h-7 w-7 shrink-0 rounded object-cover" />{t(en, bn)}</Button>
             ))}
           </div>
           <h2 className="mt-8 font-bold">2. {t("Upload leaf photo", "পাতার ছবি দিন")}</h2>

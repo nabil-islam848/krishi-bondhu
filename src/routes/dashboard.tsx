@@ -4,9 +4,8 @@ import { toast } from "sonner";
 import { CloudSun, Droplets, Wind, Sprout, AlertTriangle, ScanLine, Camera, LogOut } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
-import ricePhoto from "@/assets/crop-rice.jpg.asset.json";
-import potatoPhoto from "@/assets/crop-potato.jpg.asset.json";
-import tomatoPhoto from "@/assets/crop-tomato.jpg.asset.json";
+import { photos } from "@/lib/crop-photos";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => pageHead("Farmer Dashboard — Krishi Bondhu", "Your crops, field health and recent scans at a glance."),
@@ -14,9 +13,9 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const crops = [
-  { e: "🌾", en: "Boro Rice", bn: "বোরো ধান", area: "2.5", stage: ["Flowering", "ফুল আসা"] as [string, string], health: 72, day: 68, photo: ricePhoto },
-  { e: "🥔", en: "Potato", bn: "আলু", area: "1.0", stage: ["Tuber growth", "কন্দ বৃদ্ধি"] as [string, string], health: 91, day: 54, photo: potatoPhoto },
-  { e: "🍅", en: "Tomato", bn: "টমেটো", area: "0.5", stage: ["Fruiting", "ফল ধরা"] as [string, string], health: 58, day: 80, photo: tomatoPhoto },
+  { en: "Boro Rice", bn: "বোরো ধান", area: "2.5", stage: ["Flowering", "ফুল আসা"] as [string, string], health: 72, day: 68, photo: photos.rice },
+  { en: "Potato", bn: "আলু", area: "1.0", stage: ["Tuber growth", "কন্দ বৃদ্ধি"] as [string, string], health: 91, day: 54, photo: photos.potato },
+  { en: "Tomato", bn: "টমেটো", area: "0.5", stage: ["Fruiting", "ফল ধরা"] as [string, string], health: 58, day: 80, photo: photos.tomato },
 ];
 
 const trend = [
@@ -48,7 +47,7 @@ function Dashboard() {
           <h2 className="text-xl font-bold">{t("My crops", "আমার ফসল")}</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {crops.map((x, i) => (
-              <button key={x.en} onClick={() => setSel(i)} className={`rounded-xl border px-4 py-2 font-medium ${i === sel ? "border-primary bg-primary text-primary-foreground" : "hover:bg-accent"}`}>{x.e} {t(x.en, x.bn)}</button>
+              <Button key={x.en} variant={i === sel ? "default" : "outline"} onClick={() => setSel(i)} className="h-auto gap-2 px-3 py-2"><img src={x.photo.url} alt="" className="h-7 w-7 shrink-0 rounded object-cover" />{t(x.en, x.bn)}</Button>
             ))}
           </div>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -94,9 +93,9 @@ function Dashboard() {
         <div className="rounded-2xl border bg-card p-6">
           <h2 className="text-xl font-bold">{t("Recent scans", "সাম্প্রতিক পরীক্ষা")}</h2>
           <ul className="mt-4 divide-y">
-            {[["🌾", "Rice Blast", "ধানের ব্লাস্ট", "94%", true], ["🥔", "Healthy", "সুস্থ", "97%", false], ["🍅", "Leaf Curl Virus", "পাতা কোঁকড়ানো", "88%", true]].map(([e, en, bn, p, bad]) => (
+            {([[photos.blast, "Rice Blast", "ধানের ব্লাস্ট", "94%", true], [photos.potato, "Healthy", "সুস্থ", "97%", false], [photos.tomato, "Leaf Curl Virus", "পাতা কোঁকড়ানো", "88%", true]] as const).map(([photo, en, bn, p, bad]) => (
               <li key={en as string} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
-                <Link to="/result" className="flex min-w-0 items-center gap-3"><span className="text-2xl">{e as string}</span><span className="truncate font-medium">{t(en as string, bn as string)}</span></Link>
+                <Link to="/result" className="flex min-w-0 items-center gap-3"><img src={photo.url} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" /><span className="truncate font-medium">{t(en, bn)}</span></Link>
                 <span className={`rounded-full px-3 py-1 text-xs font-bold ${bad ? "bg-destructive/10 text-destructive" : "bg-accent text-accent-foreground"}`}>{p as string}</span>
               </li>
             ))}
