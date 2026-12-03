@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { CloudSun, Droplets, Wind, Sprout, AlertTriangle, ScanLine, Camera } from "lucide-react";
+import { toast } from "sonner";
+import { CloudSun, Droplets, Wind, Sprout, AlertTriangle, ScanLine, Camera, LogOut } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
 import ricePhoto from "@/assets/crop-rice.jpg.asset.json";
@@ -26,6 +27,7 @@ const trend = [
 
 function Dashboard() {
   const { t } = useLang();
+  const navigate = useNavigate();
   const [sel, setSel] = useState(0);
   const c = crops[sel] ?? crops[0]!;
   const week = [40, 55, 48, 70, 62, 85, 74];
@@ -100,6 +102,18 @@ function Dashboard() {
             ))}
           </ul>
         </div>
+      </div>
+      <div className="mt-6 flex justify-center sm:justify-start">
+        <button
+          onClick={() => {
+            toast(t("Logged out (demo) — no account is stored", "লগ আউট (ডেমো) — কোনো একাউনট সঙরকক্ষত হয় না"));
+            navigate({ to: "/" });
+          }}
+          className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 font-semibold text-muted-foreground hover:bg-accent hover:text-foreground"
+        >
+          <LogOut className="h-5 w-5" />
+          {t("Log out", "লগ আউট")}
+        </button>
       </div>
     </div>
   );
