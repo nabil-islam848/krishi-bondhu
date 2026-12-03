@@ -57,7 +57,7 @@ function Library() {
         {list.length === 0 && <p className="py-16 text-center text-muted-foreground">{t("No diseases found.", "কোনো রোগ পাওয়া যায়নি।")}</p>}
         <div className="mt-6">
           <ComingSoon
-            title={["Photo-match disease search", "ছবি দিয়ে রোগ খোঁজা"]}
+            title={["\n", "\n"]}
             sub={["\n", "\n"]}
             items={[["\n", "\n"], ["\n", "\n"], ["\n", "\n"]]}
           />
