@@ -76,6 +76,11 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
+## AI Tools & API Disclosure
+
+- **AI Prototyping & Development Tool:** Built initial UI and frontend codebase using **Lovable**, with manual adjustments and testing.
+- **AI APIs Used in Project:** None 
+
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
