@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { pageHead } from "@/components/SiteLayout";
 import { photos } from "@/lib/crop-photos";
 import { Button } from "@/components/ui/button";
+import { SubscriptionOptions } from "@/components/SubscriptionOptions";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => pageHead("Farmer Dashboard — Krishi Bondhu", "Your crops, field health and recent scans at a glance."),
@@ -102,6 +103,7 @@ function Dashboard() {
           </ul>
         </div>
       </div>
+      <SubscriptionOptions />
       <div className="mt-6 flex justify-center sm:justify-start">
         <button
           onClick={() => {

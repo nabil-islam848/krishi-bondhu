@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep crop-photo URLs and attribution together in a shared browser-safe module so every page uses the same licensed imagery and footer credits.
+- Keep subscription pricing in a shared browser-safe data module and the prototype selection UI in a dedicated component; demo selection must never imply payment or active access.
